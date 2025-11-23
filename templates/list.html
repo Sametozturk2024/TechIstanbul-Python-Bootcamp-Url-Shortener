@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kayıtlı URL'ler</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-3">Kayıtlı URL'ler</h2>
+
+        <a href="/" class="btn btn-secondary mb-3">Geri Dön</a>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Kısa Kod</th>
+                    <th>Orijinal URL</th>
+                    <th>Toplam Ziyaret</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in urls %}
+                <tr>
+                    <td>{{ u.id }}</td>
+                    <td>
+                        <a href="/{{ u.short_code }}" target="_blank">
+                            {{ u.short_code }}
+                        </a>
+                    </td>
+                    <td>{{ u.original_url }}</td>
+                    <td>{{ u.visits }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
